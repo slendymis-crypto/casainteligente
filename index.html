@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casa Inteligente - Control por Aplausos</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/speech-commands@0.4.0/dist/speech-commands.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏠 Casa Inteligente</h1>
+            <div class="status">
+                <span id="status-text">Inicializando...</span>
+                <div class="status-indicator" id="status-indicator"></div>
+            </div>
+        </header>
+
+        <div class="apartment">
+            <!-- Sala de estar -->
+            <div class="room sala">
+                <div class="room-label">Sala de Estar</div>
+                <div class="light" id="light-sala">
+                    <div class="light-bulb"></div>
+                    <div class="light-glow"></div>
+                </div>
+                <div class="furniture sofa">
+                    <div class="sofa-cushion"></div>
+                    <div class="sofa-cushion"></div>
+                    <div class="sofa-cushion"></div>
+                </div>
+                <div class="furniture tv">📺</div>
+                <div class="furniture table"></div>
+            </div>
+
+            <!-- Cocina -->
+            <div class="room cocina">
+                <div class="room-label">Cocina</div>
+                <div class="light" id="light-cocina">
+                    <div class="light-bulb"></div>
+                    <div class="light-glow"></div>
+                </div>
+                <div class="furniture stove">🔥</div>
+                <div class="furniture fridge">❄️</div>
+                <div class="furniture sink">🚿</div>
+            </div>
+
+            <!-- Dormitorio -->
+            <div class="room dormitorio">
+                <div class="room-label">Dormitorio</div>
+                <div class="light" id="light-dormitorio">
+                    <div class="light-bulb"></div>
+                    <div class="light-glow"></div>
+                </div>
+                <div class="furniture bed">
+                    <div class="bed-pillow"></div>
+                    <div class="bed-pillow"></div>
+                </div>
+                <div class="furniture wardrobe">🚪</div>
+            </div>
+
+            <!-- Baño -->
+            <div class="room bano">
+                <div class="room-label">Baño</div>
+                <div class="light" id="light-bano">
+                    <div class="light-bulb"></div>
+                    <div class="light-glow"></div>
+                </div>
+                <div class="furniture toilet">🚽</div>
+                <div class="furniture shower">🚿</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="start-btn" class="btn btn-primary">Iniciar Reconocimiento</button>
+            <button id="stop-btn" class="btn btn-secondary" disabled>Detener</button>
+            <div class="info">
+                <p>👏 Aplaude para encender/apagar las luces</p>
+                <p class="clap-count">Aplausos detectados: <span id="clap-count">0</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

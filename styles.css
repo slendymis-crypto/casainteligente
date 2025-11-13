@@ -1,0 +1,370 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 1.1em;
+}
+
+.status-indicator {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: #ff6b6b;
+    animation: pulse 2s infinite;
+}
+
+.status-indicator.active {
+    background-color: #51cf66;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.apartment {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.room {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 25px;
+    position: relative;
+    min-height: 250px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+}
+
+.room:hover {
+    transform: translateY(-5px);
+}
+
+.room-label {
+    position: absolute;
+    top: 10px;
+    left: 15px;
+    font-weight: bold;
+    font-size: 1.1em;
+    color: #495057;
+    background: rgba(255,255,255,0.9);
+    padding: 5px 12px;
+    border-radius: 20px;
+}
+
+.light {
+    position: absolute;
+    top: 50px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+}
+
+.light-bulb {
+    width: 30px;
+    height: 30px;
+    background: #ffd43b;
+    border-radius: 50%;
+    position: relative;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(255, 212, 59, 0.5);
+}
+
+.light-bulb::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 8px;
+    background: #868e96;
+    border-radius: 2px;
+}
+
+.light-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle, rgba(255, 212, 59, 0.4) 0%, transparent 70%);
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.light.on .light-bulb {
+    background: #ffd43b;
+    box-shadow: 0 0 30px rgba(255, 212, 59, 0.8);
+}
+
+.light.on .light-glow {
+    opacity: 1;
+}
+
+.light.off .light-bulb {
+    background: #868e96;
+    box-shadow: none;
+}
+
+.light.off .light-glow {
+    opacity: 0;
+}
+
+.furniture {
+    position: absolute;
+    font-size: 2em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sofa {
+    bottom: 30px;
+    left: 20px;
+    width: 120px;
+    height: 60px;
+    background: #8b4513;
+    border-radius: 10px;
+    display: flex;
+    gap: 5px;
+    padding: 5px;
+}
+
+.sofa-cushion {
+    flex: 1;
+    background: #a0522d;
+    border-radius: 5px;
+}
+
+.tv {
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2.5em;
+}
+
+.table {
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 60px;
+    background: #8b4513;
+    border-radius: 5px;
+}
+
+.stove {
+    bottom: 40px;
+    left: 30px;
+}
+
+.fridge {
+    bottom: 40px;
+    right: 30px;
+}
+
+.sink {
+    top: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.bed {
+    bottom: 30px;
+    left: 20px;
+    width: 140px;
+    height: 80px;
+    background: #4a90e2;
+    border-radius: 10px;
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+}
+
+.bed-pillow {
+    width: 40px;
+    height: 50px;
+    background: #fff;
+    border-radius: 5px;
+}
+
+.wardrobe {
+    top: 100px;
+    right: 30px;
+    font-size: 2.5em;
+}
+
+.toilet {
+    bottom: 40px;
+    left: 30px;
+}
+
+.shower {
+    bottom: 40px;
+    right: 30px;
+}
+
+.controls {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.btn {
+    padding: 12px 30px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    margin: 10px;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: #5a6268;
+    transform: scale(1.05);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.info {
+    margin-top: 20px;
+}
+
+.info p {
+    margin: 10px 0;
+    font-size: 1.1em;
+    color: #495057;
+}
+
+.clap-count {
+    font-weight: bold;
+    color: #667eea;
+    font-size: 1.2em;
+}
+
+/* Responsive para móviles */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 1.8em;
+    }
+
+    .apartment {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .room {
+        min-height: 200px;
+        padding: 20px;
+    }
+
+    .furniture {
+        font-size: 1.5em;
+    }
+
+    .sofa {
+        width: 100px;
+        height: 50px;
+    }
+
+    .bed {
+        width: 120px;
+        height: 70px;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        font-size: 1em;
+        display: block;
+        width: 100%;
+        margin: 5px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    header h1 {
+        font-size: 1.5em;
+    }
+
+    .room {
+        min-height: 180px;
+        padding: 15px;
+    }
+
+    .light {
+        width: 35px;
+        height: 35px;
+    }
+
+    .light-bulb {
+        width: 25px;
+        height: 25px;
+    }
+}
+
